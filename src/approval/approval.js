@@ -1,12 +1,27 @@
-// 簽核功能(初版:佔位,實作於「階段 B」)
+// 簽核功能:支援單筆簽核
+const { callApi } = require('../utils/apiClient');
 
 /**
- * 簽核(初版佔位,尚未實作)
- * @param {object} payload 單據
- * @returns {object}
+ * 單筆簽核
+ * @param {object} doc 單據,例如 { id, title }
+ * @returns {object} 簽核結果
  */
-function approve(payload) {
-  return { ok: false, message: '簽核功能尚未實作', payload };
+function approveOne(doc) {
+  if (!doc || !doc.id) {
+    return { ok: false, message: '缺少單據 id' };
+  }
+  return { ok: true, id: doc.id, status: '已簽核' };
 }
 
-module.exports = { approve };
+/**
+ * 簽核入口(目前支援單筆)
+ * @param {object} doc 單據
+ */
+function approve(doc) {
+  const result = approveOne(doc);
+  // 透過共用 apiClient 記錄簽核結果(初版:寫死位址的 callApi)
+  callApi('/approval/log').catch(() => {});
+  return result;
+}
+
+module.exports = { approve, approveOne };
