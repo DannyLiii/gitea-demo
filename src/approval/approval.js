@@ -1,5 +1,8 @@
 // 簽核功能:支援單筆與批次簽核
-const { callApi } = require('../utils/apiClient');
+const { createApiClient } = require('../utils/apiClient');
+
+// 改用重構後的 apiClient,明確指定簽核服務位址
+const approvalApi = createApiClient('http://approval.internal');
 
 // 批次簽核上限,先設 50 筆(Leo review 時討論的結果,之後可調)
 const BATCH_LIMIT = 50;
@@ -37,8 +40,8 @@ function approveBatch(docs) {
  */
 function approve(payload) {
   const result = Array.isArray(payload) ? approveBatch(payload) : approveOne(payload);
-  // 透過共用 apiClient 記錄簽核結果(初版:寫死位址的 callApi)
-  callApi('/approval/log').catch(() => {});
+  // 改用重構後的 apiClient.call() 記錄簽核結果,舊功能照常運作
+  approvalApi.call('/approval/log', { method: 'POST', body: result }).catch(() => {});
   return result;
 }
 
