@@ -1,0 +1,11 @@
+{
+  "name": "gitea-demo",
+  "version": "7.05.0",
+  "description": "內部系統 API — Gitea feature branch + Pull Request 協作教學範例",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "license": "MIT",
+  "private": true
+}

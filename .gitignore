@@ -1,0 +1,12 @@
+# 相依套件
+node_modules/
+
+# 記錄檔
+*.log
+
+# 環境變數
+.env
+
+# 作業系統雜項
+.DS_Store
+Thumbs.db
